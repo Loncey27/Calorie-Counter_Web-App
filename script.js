@@ -18,6 +18,7 @@ form.addEventListener('submit', function addEntry(event) {
     entries.push(newEntry);
 
     displayEntries(); //call function to display items
+    addCalories();  //call to display calories totals
     form.reset(); //clears the input fields after every entry is added
 });
 
@@ -31,6 +32,17 @@ function displayEntries() {
         ul.appendChild(list);
     });
 };
-const totalCalories = entries.reduce((total, entry) => {
-    return total + entry.calorie
-})
+
+//calculate total calories
+function addCalories() {
+    const total = entries.map(entry => entry.calorie).reduce((sum, cal) => sum + cal, 0);
+    const totalCal = document.getElementById('totalCal');
+    totalCal.innerText = `Total Calories: ${total}`;
+};
+
+//clear button
+const clearBtn = document.getElementById('clear-food-items-btn');
+clearBtn.addEventListener
+ function clearList() {
+
+ }
