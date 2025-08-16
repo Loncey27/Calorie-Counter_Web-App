@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Calorie Counter</title>
+</head>
+
+<body class="flex flex-col items-center justify-center">
+    <div class="shadow flex flex-col rounded-lg mt-8 mb-8 items-center justify-center w-fit p-5">
+        <h1 class="text-center text-3xl"><b>CALORIE COUNTER</b></h1>
+        <form class="m-2" id="form">
+            <div>
+                <label for="day"> Day </label>
+                <select id="day" class="border m-2 border-black" name="day">
+                    <option value="Monday">Monday</option>
+                    <option value="Tuesday">Tuesday</option>
+                    <option value="Wednesday">Wednesday</option>
+                    <option value="Thursday">Thursday</option>
+                    <option value="Friday">Friday</option>
+                    <option value="Saturday">Saturday</option>
+                    <option value="Sunday">Sunday</option>
+                </select>
+            </div>
+            <div>
+                <label for="meal"> Meal </label>
+                <select id="meal" class="border m-2 border-black" name="meal">
+                    <option value="Breakfast">Breakfast</option>
+                    <option value="Lunch">Lunch</option>
+                    <option value="Supper">Supper</option>
+                </select>
+            </div>
+            <div>
+                <label for="foodItem"> Food Item </label>
+                <input id="foodItem" class="border m-2 border-black" type="text" placeholder="food item">
+            </div>
+            <div>
+                <label for="calorie"> Calorie </label>
+                <input id="calorie" class="border m-2 border-black" type="text" required>
+            </div>
+            <button class="text-white m-2 p-1 w-48 bg-green-500 border-none rounded" id="add-foodItem-btn"
+                type="submit">Add</button>
+            <button class="text-white border-2 m-2 p-1 w-48 bg-red-500 border-none rounded" id="clear-food-items-btn"
+                type="reset">Clear</button>
+        </form>
+        <div class="m-2">
+            <h1 class="text-xl"><b>Foods List</b></h1>
+            <ul id="itemsList" class="text-lg">
+
+            </ul>
+        </div>
+        <p><strong>Total Calories:</strong></p>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
