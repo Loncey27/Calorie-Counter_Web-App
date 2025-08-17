@@ -1,5 +1,13 @@
-const entries = [];
+let entries = [];
 const form = document.getElementById('form');
+function loadFromLocalStorage() {
+    const storedEntries = localStorage.getItem('entries');
+    if (storedEntries) {
+        entries = JSON.parse(storedEntries);
+        displayEntries();
+        addCalories();
+    }
+}
 form.addEventListener('submit', function addEntry(event) {
     event.preventDefault();
     //capture user inputs
@@ -16,11 +24,16 @@ form.addEventListener('submit', function addEntry(event) {
     };
     //add created object into the array
     entries.push(newEntry);
-
+    saveToLocalStorage();
     displayEntries(); //call function to display items
     addCalories();  //call to display calories totals
     form.reset(); //clears the input fields after every entry is added
 });
+
+//create local storage function
+function saveToLocalStorage() {
+    localStorage.setItem('entries', JSON.stringify(entries));
+}
 
 //display entries
 function displayEntries() {
@@ -37,12 +50,15 @@ function displayEntries() {
 function addCalories() {
     const total = entries.map(entry => entry.calorie).reduce((sum, cal) => sum + cal, 0);
     const totalCal = document.getElementById('totalCal');
-    totalCal.innerText = `Total Calories: ${total}`;
+    totalCal.innerText = `Total Calories: ${total}  calories`;
 };
-
 //clear button
 const clearBtn = document.getElementById('clear-food-items-btn');
-clearBtn.addEventListener
- function clearList() {
+clearBtn.addEventListener('click', function (event) {
+    itemsList.innerHTML = '';
+    totalCal.innerHTML = '';
+    entries.length = 0;
+    localStorage.removeItem('entries');
+});
 
- }
+loadFromLocalStorage();

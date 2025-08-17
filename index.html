@@ -10,11 +10,11 @@
 
 <body class="flex flex-col items-center justify-center">
     <div class="shadow flex flex-col rounded-lg mt-8 mb-8 items-center justify-center w-fit p-5">
-        <h1 class="text-center text-3xl"><b>CALORIE COUNTER</b></h1>
+        <h1 class="text-center text-2xl"><b>CALORIE COUNTER</b></h1>
         <form class="m-2" id="form">
             <div>
-                <label for="day"> Day </label>
-                <select id="day" class="border m-2 px-2 border-black" name="day">
+                <label for="day" class="mx-2 text-xl text-gray-700 font-semibold"> Day </label>
+                <select id="day" class="border m-2 px-2 border-black text-gray-700" name="day">
                     <option value="-"> -choose a day- </option>
                     <option value="Monday">Monday</option>
                     <option value="Tuesday">Tuesday</option>
@@ -26,8 +26,8 @@
                 </select>
             </div>
             <div>
-                <label for="meal"> Meal </label>
-                <select id="meal" class="border m-2 px-2 border-black" name="meal" required>
+                <label for="meal" class="mx-2 text-xl text-gray-700 font-semibold"> Meal </label>
+                <select id="meal" class="border m-2 px-2 border-black text-gray-700" name="meal" required>
                     <option value="-"> -select a meal- </option>
                     <option value="Breakfast">Breakfast</option>
                     <option value="Lunch">Lunch</option>
@@ -35,15 +35,17 @@
                 </select>
             </div>
             <div>
-                <label for="foodItem"> Food Item </label>
+                <label for="foodItem" class="mx-2 text-xl text-gray-700 font-semibold"> Food Item </label> <br>
                 <input id="foodItem" class="border m-2 border-black px-2" type="text" placeholder="food item e.g. meat" required>
             </div>
             <div>
-                <label for="calorie"> Calorie in (kcal) </label>
-                <input id="calorie" class="border m-2 px-2 border-black" type="text" placeholder="food calorie e.g. 130" required>
+                <label for="calorie" class="mx-2 text-xl font-semibold text-gray-700"> Calorie </label><br>
+                <input id="calorie" class="border m-2 px-2 w-fit border-black text-gray-700" type="text" placeholder="food calorie e.g. 130" required>
             </div>
-            <button class="text-white m-2 p-1 w-48 bg-green-500 border-none rounded" id="add-foodItem-btn"
+            <button class="text-white m-2 p-1 w-full bg-blue-500 border-none rounded" id="add-foodItem-btn"
                 type="submit">Add</button>
+            <button class="text-white border-2 m-2 p-1 w-full bg-red-500 border-none rounded" id="clear-food-items-btn"
+                type="reset">Clear</button>
         </form>
         <div class="m-2">
             <h1 class="text-xl"><b>Foods Items List</b></h1>
@@ -52,8 +54,6 @@
             </ul>
         </div>
         <p id="totalCal"><strong></strong></p>
-        <button class="text-white border-2 m-2 p-1 w-48 bg-red-500 border-none rounded" id="clear-food-items-btn"
-                type="reset">Clear</button>
 
     </div>
     <script src="script.js"></script>
